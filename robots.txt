@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://revyntra.co.in/sitemap.xml
