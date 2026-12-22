@@ -1,0 +1,17 @@
+name: Sync website
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/sync-website.yml
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch fixed website
+        run: curl -fsSL https://raw.githubusercontent.com/AnushaRapetti/revyntra-ai/d061c969/website-3d/index.html -o index.html && grep -Fq '@media(max-width:900px){.float{display:none}' index.html
+      - name: Commit and push
+        run: git config user.name 'github-actions[bot]' && git config user.email '41898282+github-actions[bot]@users.noreply.github.com' && git add index.html && (git diff --cached --quiet || (git commit -m 'Deploy mobile fix from AnushaRapetti/revyntra-ai@d061c969' && git push))
