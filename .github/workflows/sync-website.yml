@@ -12,6 +12,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Fetch fixed website
-        run: "curl -fsSL https://raw.githubusercontent.com/AnushaRapetti/revyntra-ai/86e4fc753387941d00bcffc787d7fc13de1898db/website-3d/index.html -o index.html && grep -Fq 'revyntra-build: 2027-01-01-clean' index.html && grep -Fq 'Free Revenue Leak Audit' index.html && ! grep -Fq '$199' index.html && ! grep -Fq 'Custom quote' index.html && ! grep -Fq 'Starter' index.html"
+        run: "curl -fsSL https://raw.githubusercontent.com/AnushaRapetti/revyntra-ai/fc91717bf28144c929e4db68bff4d6b9e7e34af8/website-3d/index.html -o index.html && grep -Fq 'revyntra-build: 2027-01-01-direct-pay' index.html && grep -Fq 'Free Revenue Leak Audit' index.html && ! grep -Fq '$199' index.html && ! grep -Fq 'Custom quote' index.html && ! grep -Fq 'Starter' index.html"
       - name: Commit and push
-        run: git config user.name 'github-actions[bot]' && git config user.email '41898282+github-actions[bot]@users.noreply.github.com' && git add index.html && git diff --cached --quiet || git commit -m 'Sync website from AnushaRapetti/revyntra-ai@86e4fc753387941d00bcffc787d7fc13de1898db' && git push
+        run: git config user.name 'github-actions[bot]' && git config user.email '41898282+github-actions[bot]@users.noreply.github.com' && git add index.html && git diff --cached --quiet || (git commit -m 'Sync website from AnushaRapetti/revyntra-ai@fc91717bf28144c929e4db68bff4d6b9e7e34af8' && git push)
